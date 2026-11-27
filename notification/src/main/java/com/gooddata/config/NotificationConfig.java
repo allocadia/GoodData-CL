@@ -68,17 +68,29 @@ public class NotificationConfig {
     }
 
     /**
+     * Creates the XStream used for the config XML. Only the config classes may be deserialized:
+     * XStream 1.4.18+ denies every type that is not explicitly allowed.
+     *
+     * @return configured XStream
+     */
+    private static XStream createXStream() {
+        XStream xstream = new XStream();
+        xstream.allowTypesByWildcard(new String[]{"com.gooddata.config.*"});
+        xstream.alias("metric", Metric.class);
+        xstream.alias("report", Report.class);
+        xstream.alias("message", NotificationMessage.class);
+        xstream.alias("notification", NotificationConfig.class);
+        return xstream;
+    }
+
+    /**
      * Serializes the schema to XML
      *
      * @return the xml representation of the object
      * @throws java.io.IOException in case of an IO issue
      */
     protected String toXml() throws IOException {
-        XStream xstream = new XStream();
-        xstream.alias("metric", Metric.class);
-        xstream.alias("report", Report.class);
-        xstream.alias("message", NotificationMessage.class);
-        xstream.alias("notification", NotificationConfig.class);
+        XStream xstream = createXStream();
         return xstream.toXML(this);
     }
 
@@ -99,11 +111,7 @@ public class NotificationConfig {
      * @throws IOException in case of an IO issue
      */
     public static NotificationConfig fromXml(InputStream is) throws IOException {
-        XStream xstream = new XStream();
-        xstream.alias("metric", Metric.class);
-        xstream.alias("report", Report.class);
-        xstream.alias("message", NotificationMessage.class);
-        xstream.alias("notification", NotificationConfig.class);
+        XStream xstream = createXStream();
         Reader r = new InputStreamReader(is, "utf8");
         NotificationConfig schema = (NotificationConfig) xstream.fromXML(r);
         r.close();

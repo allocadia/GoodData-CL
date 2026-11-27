@@ -50,17 +50,19 @@ public class DataTypeGuess {
 
     private static final String[] DATE_FORMATS = {"yyyy-MM-dd", "MM/dd/yyyy", "M/d/yyyy", "MM-dd-yyyy",
             "yyyy-M-d", "M-d-yyyy"};
-    private static DateTimeFormatter[] KNOWN_FORMATS;
+    private static final DateTimeFormatter[] KNOWN_FORMATS = new DateTimeFormatter[DATE_FORMATS.length];
+
+    static {
+        for (int i = 0; i < DATE_FORMATS.length; i++) {
+            KNOWN_FORMATS[i] = DateTimeFormat.forPattern(DATE_FORMATS[i]);
+        }
+    }
 
     private final boolean hasHeader;
     private String defaultLdmType = null;
 
     public DataTypeGuess(boolean hasHeader) {
         this.hasHeader = hasHeader;
-        KNOWN_FORMATS = new DateTimeFormatter[DATE_FORMATS.length];
-        for (int i = 0; i < DATE_FORMATS.length; i++) {
-            KNOWN_FORMATS[i] = DateTimeFormat.forPattern(DATE_FORMATS[i]);
-        }
     }
 
     /**

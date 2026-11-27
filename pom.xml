@@ -27,7 +27,7 @@
 
     <groupId>com.gooddata.cl</groupId>
     <artifactId>gooddata-cl</artifactId>
-    <version>1.4.2</version>
+    <version>1.4.3</version>
     <name>gooddata-cl</name>
     <description>GoodData CL command line tool and Java API framework.</description>
     <url>http://developer.gooddata.com</url>
@@ -190,7 +190,7 @@
             <dependency>
                 <groupId>com.thoughtworks.xstream</groupId>
                 <artifactId>xstream</artifactId>
-                <version>1.4.2</version>
+                <version>1.4.21</version>
             </dependency>
             <dependency>
                 <groupId>commons-cli</groupId>
@@ -239,7 +239,7 @@
             <dependency>
                 <groupId>com.ibm.icu</groupId>
                 <artifactId>icu4j</artifactId>
-                <version>4.0.1</version>
+                <version>69.1</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.derby</groupId>
@@ -382,7 +382,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
-                    <version>2.3.1</version>
+                    <version>3.13.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -416,8 +416,8 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
-                    <source>1.5</source>
-                    <target>1.5</target>
+                    <source>1.8</source>
+                    <target>1.8</target>
                 </configuration>
             </plugin>
             <plugin>
@@ -510,28 +510,19 @@
     </developers>
 
     <scm>
-        <connection>scm:git:git@github.com:gooddata/GoodData-CL.git</connection>
-        <url>scm:git:git@github.com:gooddata/GoodData-CL.git</url>
-        <developerConnection>scm:git:git@github.com:gooddata/GoodData-CL.git</developerConnection>
-      <tag>gooddata-cl-1.4.1</tag>
-  </scm>
+        <connection>scm:git:git@github.com:allocadia/GoodData-CL.git</connection>
+        <url>scm:git:git@github.com:allocadia/GoodData-CL.git</url>
+        <developerConnection>scm:git:git@github.com:allocadia/GoodData-CL.git</developerConnection>
+    </scm>
 
     <distributionManagement>
         <repository>
-            <!--
-                <id>gooddata</id>
-                <url>https://nexus.intgdc.com/nexus/content/repositories/gooddata/</url>
-            -->
             <id>thirdparty</id>
-            <url>http://54.245.234.188:8081/nexus/content/repositories/thirdparty/</url>
+            <url>${deploy.releases.url}</url>
         </repository>
         <snapshotRepository>
-            <!--
-                <id>gooddata-snapshots</id>
-                <url>https://nexus.intgdc.com/nexus/content/repositories/gooddata-snapshots/</url>
-            -->
-            <id>thirdparty-snapshots</id>
-            <url>http://54.245.234.188:8081/nexus/content/repositories/thirdparty-snapshot/</url>
+            <id>snapshots</id>
+            <url>${deploy.snapshots.url}</url>
         </snapshotRepository>
     </distributionManagement>
 

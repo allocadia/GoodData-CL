@@ -133,13 +133,25 @@ public class SourceSchema {
      * @throws IOException in case of an IO issue
      */
     protected String toXml() throws IOException {
-        XStream xstream = new XStream();
-        xstream.alias("column", SourceColumn.class);
+        XStream xstream = createXStream();
         // omit isTimeFact and isDateFact from serializing to XML
         xstream.omitField(SourceColumn.class, "isDateFact");
         xstream.omitField(SourceColumn.class, "isTimeFact");
-        xstream.alias("schema", SourceSchema.class);
         return xstream.toXML(this);
+    }
+
+    /**
+     * Creates the XStream used for the schema XML. Only the schema classes may be deserialized:
+     * XStream 1.4.18+ denies every type that is not explicitly allowed.
+     *
+     * @return configured XStream
+     */
+    private static XStream createXStream() {
+        XStream xstream = new XStream();
+        xstream.allowTypes(new Class[]{SourceSchema.class, SourceColumn.class});
+        xstream.alias("column", SourceColumn.class);
+        xstream.alias("schema", SourceSchema.class);
+        return xstream;
     }
 
     /**
@@ -159,9 +171,7 @@ public class SourceSchema {
      * @throws IOException in case of an IO issue
      */
     protected static SourceSchema fromXml(InputStream is) throws IOException {
-        XStream xstream = new XStream();
-        xstream.alias("column", SourceColumn.class);
-        xstream.alias("schema", SourceSchema.class);
+        XStream xstream = createXStream();
         Reader r = new InputStreamReader(is, "utf8");
         SourceSchema schema = (SourceSchema) xstream.fromXML(r);
         r.close();
