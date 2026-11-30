@@ -490,16 +490,6 @@ public class GdcDI implements Executor {
     }
 
 
-    private static boolean checkJavaVersion() {
-        String version = System.getProperty("java.version");
-        if (version.startsWith("1.8") || version.startsWith("1.7") || version.startsWith("1.6") || version.startsWith("1.5"))
-            return true;
-        l.error("You're running Java " + version + ". Please use Java 1.5 or higher for running this tool. " +
-                "Please refer to http://java.sun.com/javase/downloads/index.jsp for a more recent Java version.");
-        throw new InternalErrorException("You're running Java " + version + ". Please use use Java 1.5 or higher for running this tool. " +
-                "Please refer to http://java.sun.com/javase/downloads/index.jsp for a more recent Java version.");
-    }
-
     /**
      * The main CLI processor
      *
@@ -507,7 +497,6 @@ public class GdcDI implements Executor {
      */
     public static void main(String[] args) {
 
-        checkJavaVersion();
         Properties defaults = loadDefaults();
 
         for (Option o : Options)
@@ -1468,16 +1457,7 @@ public class GdcDI implements Executor {
     private Connector[] instantiateConnectors() throws IOException {
         return new Connector[]{
                 CsvConnector.createConnector(),
-                GaConnector.createConnector(),
-                SfdcConnector.createConnector(),
-                JdbcConnector.createConnector(),
-                PtConnector.createConnector(),
-                DateDimensionConnector.createConnector(),
-                FacebookConnector.createConnector(),
-                FacebookInsightsConnector.createConnector(),
-                MsDynamicsConnector.createConnector(),
-                SugarCrmConnector.createConnector(),
-                ChargifyConnector.createConnector()
+                DateDimensionConnector.createConnector()
 
         };
     }

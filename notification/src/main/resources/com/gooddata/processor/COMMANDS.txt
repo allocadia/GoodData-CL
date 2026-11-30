@@ -1,9 +1,0 @@
-Usage: gdi.sh -u username -p password [ -h hostname ] [ -i project_id ] [-e commands] [<file1>, ...]
- -h,--host <arg>       GoodData host (secure.gooddata.com by default)
- -p,--password <arg>   GoodData password
- -u,--username <arg>   GoodData username
- -c,--transportpassword <arg>   The transport (e.g. SFDC) password
- -d,--transportusername <arg>   The transport (e.g. SFDC) username
- -V, --version         Prints out the tool version
- file                  path to config file with the message profiles
- 
