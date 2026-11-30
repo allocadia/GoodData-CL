@@ -12,6 +12,8 @@
   supply a bridge (`log4j-over-slf4j` or `log4j-1.2-api`).
 * Builds and runs on Java 17; the Java 1.5-1.8 check in `GdcDI` is gone.
 * Bumped commons-codec, commons-cli, commons-logging, commons-jexl, joda-time and slf4j.
+* `com.restfb.util.StringUtils` is kept, alone, from the Facebook connector: Allocadia core classes
+  outside GoodData call it. It has no third-party dependencies.
 
 ## 1.4.3 (Allocadia fork)
 
